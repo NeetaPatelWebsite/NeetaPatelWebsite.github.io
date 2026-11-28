@@ -30,4 +30,4 @@ The text uses Gilroy if the visitor has it installed. Otherwise it uses Urbanist
 
 ## Search and link previews
 
-`index.html` includes structured data (schema.org `Person`) for search engines, and Open Graph tags for link previews, which use `images/avatar.jpeg`. If Neeta's roles change, update the bio paragraph, the two `description` meta tags and the structured data together.
+`index.html` includes structured data (schema.org `Person`) for search engines, and Open Graph tags for link previews, which use `images/avatar.jpeg`. If Neeta's roles change, update the intro line, the About paragraph, the two `description` meta tags and the structured data together.
