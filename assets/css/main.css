@@ -1,5 +1,35 @@
 @import url(fontawesome-all.min.css);
-@import url("https://fonts.googleapis.com/css?family=Roboto:400,700");
+
+/* Urbanist (SIL Open Font License, see ../webfonts/urbanist-LICENSE.txt),
+   self-hosted from @fontsource/urbanist 5.3.0. A free lookalike for Gilroy. */
+@font-face {
+  font-family: 'Urbanist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../webfonts/urbanist-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face {
+  font-family: 'Urbanist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../webfonts/urbanist-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face {
+  font-family: 'Urbanist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../webfonts/urbanist-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face {
+  font-family: 'Urbanist';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../webfonts/urbanist-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 /*
 	Eventually by HTML5 UP
 	html5up.net | @ajlkn
@@ -230,7 +260,7 @@ body {
 /* Type */
 body, input, select, textarea {
   color: rgba(255, 255, 255, 0.75);
-  font-family: "Roboto", sans-serif;
+  font-family: "Gilroy", "Urbanist", sans-serif;
   font-size: 16pt;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -272,7 +302,9 @@ em, i {
   font-style: italic; }
 
 p {
-  margin: 0 0 2em 0; }
+  margin: 0 0 2em 0;
+  /* Keep lines to a comfortable reading length (~70 characters). */
+  max-width: 34em; }
 
 h1, h2, h3, h4, h5, h6 {
   color: #fff;
@@ -392,7 +424,12 @@ header h6 + p {
 .icon {
   text-decoration: none;
   border-bottom: none;
-  position: relative; }
+  position: relative;
+  /* Font Awesome 7 sets the icon font, weight and glyph via its own classes
+     (fa-regular, fa-brands + fa-<icon>). Keep the template's original
+     inline layout rather than FA7's fixed-width inline-block boxes. */
+  --fa-display: inline;
+  line-height: inherit; }
   .icon:before {
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
@@ -400,18 +437,10 @@ header h6 + p {
     font-style: normal;
     font-variant: normal;
     text-rendering: auto;
-    line-height: 1;
-    text-transform: none !important;
-    font-family: 'Font Awesome 5 Free';
-    font-weight: 400; }
+    line-height: inherit;
+    text-transform: none !important; }
   .icon > .label {
     display: none; }
-  .icon:before {
-    line-height: inherit; }
-  .icon.solid:before {
-    font-weight: 900; }
-  .icon.brands:before {
-    font-family: 'Font Awesome 5 Brands'; }
 
 /* List */
 ol {
@@ -846,8 +875,7 @@ button,
   transition: opacity 0.5s ease-in-out;
   z-index: 2;
   color: rgba(255, 255, 255, 0.5);
-  /* left: 3.5em; */
-  opacity: 0.5; }
+  /* left: 3.5em; */ }
   #footer .icons {
     margin: 0 0 0.5em 0; }
   #footer .copyright {

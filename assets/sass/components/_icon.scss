@@ -6,28 +6,28 @@
 
 /* Icon */
 
+	// Font Awesome 7 sets the icon font, weight and glyph via its own classes
+	// (fa-regular, fa-brands + fa-<icon>), so .icon only handles layout. It keeps
+	// the template's original inline layout rather than FA7's fixed-width boxes.
 	.icon {
-		@include icon;
+		text-decoration: none;
 		border-bottom: none;
 		position: relative;
+		--fa-display: inline;
+		line-height: inherit;
+
+		&:before {
+			-moz-osx-font-smoothing: grayscale;
+			-webkit-font-smoothing: antialiased;
+			display: inline-block;
+			font-style: normal;
+			font-variant: normal;
+			text-rendering: auto;
+			line-height: inherit;
+			text-transform: none !important;
+		}
 
 		> .label {
 			display: none;
-		}
-
-		&:before {
-			line-height: inherit;
-		}
-
-		&.solid {
-			&:before {
-				font-weight: 900;
-			}
-		}
-
-		&.brands {
-			&:before {
-				font-family: 'Font Awesome 5 Brands';
-			}
 		}
 	}

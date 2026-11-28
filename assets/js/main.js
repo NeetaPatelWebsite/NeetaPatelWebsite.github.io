@@ -10,6 +10,10 @@
 
 	var	$body = document.querySelector('body');
 
+	// Keep the copyright year current.
+		var $year = document.getElementById('year');
+		if ($year) $year.textContent = new Date().getFullYear();
+
 	// Methods/polyfills.
 
 		// classList | (c) @remy | github.com/remy/polyfills | rem.mit-license.org
@@ -34,51 +38,15 @@
 			// Settings.
 				var settings = {
 
-					// Images (in the format of 'url': 'alignment').
-						images: {
-							'images/bg1.jpg': 'center',
-							'images/bg2.jpg': 'center',
-							'images/bg3.jpg': 'center',
-							'images/bg4.jpg': 'center',
-							'images/bg5.jpg': 'center',
-							'images/bg6.jpg': 'center',
-							'images/bg7.jpg': 'center',
-							'images/bg8.jpg': 'center',
-							'images/bg9.jpg': 'center',
-							'images/bg10.jpg': 'center',
-							'images/bg11.jpg': 'center',
-							'images/bg12.jpg': 'center',
-							'images/bg13.jpg': 'center',
-							'images/bg14.jpg': 'center',
-							'images/bg15.jpg': 'center',
-							'images/bg16.jpg': 'center',
-							'images/bg17.jpg': 'center',
-							'images/bg18.jpg': 'center',
-							'images/bg19.jpg': 'center',
-							'images/bg20.jpg': 'center',
-							'images/bg21.jpg': 'center',
-							'images/bg22.jpg': 'center',
-							'images/bg23.jpg': 'center',
-							'images/bg24.jpg': 'center',
-							'images/bg25.jpg': 'center',
-							'images/bg26.jpg': 'center',
-							'images/bg27.jpg': 'center',
-							'images/bg28.jpg': 'center',
-							'images/bg29.jpg': 'center',
-							'images/bg30.jpg': 'center',
-							'images/bg31.jpg': 'center',
-							'images/bg32.jpg': 'center',
-							'images/bg33.jpg': 'center',
-							'images/bg34.jpg': 'center',
-							'images/bg35.jpg': 'center',
-							'images/bg36.jpg': 'center',
-							'images/bg37.jpg': 'center',
-							'images/bg38.jpg': 'center',
-							'images/bg39.jpg': 'center',
-							'images/bg40.jpg': 'center',
-							'images/bg41.jpg': 'center',
-							'images/bg42.jpg': 'center',
-						},
+					// Images (in the format of 'url': 'alignment'). The photos are
+					// images/bg1.webp to images/bgN.webp, where N is window.bgCount
+					// (set in index.html).
+						images: (function() {
+							var list = {}, n = window.bgCount || 42;
+							for (var i = 1; i <= n; i++)
+								list['images/bg' + i + '.webp'] = 'center';
+							return list;
+						})(),
 
 					// Delay.
 						delay: 6000
@@ -97,9 +65,11 @@
 
 				for (k in settings.images) {
 
-					// Create BG.
+					// Create BG. The image itself is only loaded when it's
+					// about to be shown (see load() below), so visitors don't
+					// download every photo up front.
 						$bg = document.createElement('div');
-							$bg.style.backgroundImage = 'url("' + k + '")';
+							$bg._src = k;
 							$bg.style.backgroundPosition = settings.images[k];
 							$wrapper.appendChild($bg);
 
@@ -108,9 +78,24 @@
 
 				}
 
-			// Main loop.
+			// Load a BG's image (once).
+				function load(i) {
+					var $b = $bgs[i % $bgs.length];
+					if ($b._loaded) return;
+					$b._loaded = true;
+					$b.style.backgroundImage = 'url("' + $b._src + '")';
+				}
+
+			// Main loop. Start on the photo picked in index.html (random), if any.
+				pos = lastPos = Math.max(0, (window.bgStart || 1) - 1) % $bgs.length;
+				load(pos);
 				$bgs[pos].classList.add('visible');
 				$bgs[pos].classList.add('top');
+
+				// Fetch the next image in the background once the page has loaded.
+					window.addEventListener('load', function() {
+						(new Image()).src = $bgs[(pos + 1) % $bgs.length]._src;
+					});
 
 				// Bail if we only have a single BG or the client doesn't support transitions.
 					if ($bgs.length == 1
@@ -127,9 +112,13 @@
 							pos = 0;
 
 					// Swap top images.
+						load(pos);
 						$bgs[lastPos].classList.remove('top');
 						$bgs[pos].classList.add('visible');
 						$bgs[pos].classList.add('top');
+
+					// Start fetching the one after, so it's ready in time.
+						(new Image()).src = $bgs[(pos + 1) % $bgs.length]._src;
 
 					// Hide last image after a short delay.
 						window.setTimeout(function() {
@@ -137,73 +126,6 @@
 						}, settings.delay / 2);
 
 				}, settings.delay);
-
-		})();
-
-	// Signup Form.
-		(function() {
-
-			// Vars.
-				var $form = document.querySelectorAll('#signup-form')[0],
-					$submit = document.querySelectorAll('#signup-form input[type="submit"]')[0],
-					$message;
-
-			// Bail if addEventListener isn't supported.
-				if (!('addEventListener' in $form))
-					return;
-
-			// Message.
-				$message = document.createElement('span');
-					$message.classList.add('message');
-					$form.appendChild($message);
-
-				$message._show = function(type, text) {
-
-					$message.innerHTML = text;
-					$message.classList.add(type);
-					$message.classList.add('visible');
-
-					window.setTimeout(function() {
-						$message._hide();
-					}, 3000);
-
-				};
-
-				$message._hide = function() {
-					$message.classList.remove('visible');
-				};
-
-			// Events.
-			// Note: If you're *not* using AJAX, get rid of this event listener.
-				$form.addEventListener('submit', function(event) {
-
-					event.stopPropagation();
-					event.preventDefault();
-
-					// Hide message.
-						$message._hide();
-
-					// Disable submit.
-						$submit.disabled = true;
-
-					// Process form.
-					// Note: Doesn't actually do anything yet (other than report back with a "thank you"),
-					// but there's enough here to piece together a working AJAX submission call that does.
-						window.setTimeout(function() {
-
-							// Reset form.
-								$form.reset();
-
-							// Enable submit.
-								$submit.disabled = false;
-
-							// Show message.
-								$message._show('success', 'Thank you!');
-								//$message._show('failure', 'Something went wrong. Please try again.');
-
-						}, 750);
-
-				});
 
 		})();
 
