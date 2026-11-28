@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) settings.
+# Keep repo-only files off the website. Folders starting with "_", such as
+# _originals/, are already skipped automatically.
+exclude:
+  - README.md
