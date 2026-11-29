@@ -92,17 +92,35 @@
 				$bgs[pos].classList.add('visible');
 				$bgs[pos].classList.add('top');
 
+				// Stop here (one still photo) if there's only one photo, the browser
+				// can't fade between them, or the visitor has asked their device for
+				// less motion (main.css also stops the panning for them).
+					if ($bgs.length == 1
+					||	!canUse('transition')
+					||	(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches))
+						return;
+
 				// Fetch the next image in the background once the page has loaded.
 					window.addEventListener('load', function() {
 						(new Image()).src = $bgs[(pos + 1) % $bgs.length]._src;
 					});
 
-				// Bail if we only have a single BG or the client doesn't support transitions.
-					if ($bgs.length == 1
-					||	!canUse('transition'))
-						return;
+				// Change photo every few seconds, but pause while the tab is in the
+				// background, so it doesn't download photos nobody is looking at.
+					var timer = null;
+					function start() {
+						if (!timer) timer = window.setInterval(next, settings.delay);
+					}
+					function stop() {
+						window.clearInterval(timer);
+						timer = null;
+					}
+					document.addEventListener('visibilitychange', function() {
+						if (document.hidden) stop(); else start();
+					});
+					if (!document.hidden) start();
 
-				window.setInterval(function() {
+				function next() {
 
 					lastPos = pos;
 					pos++;
@@ -125,7 +143,7 @@
 							$bgs[lastPos].classList.remove('visible');
 						}, settings.delay / 2);
 
-				}, settings.delay);
+				}
 
 		})();
 

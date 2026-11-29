@@ -1,5 +1,3 @@
-@import url(fontawesome-all.min.css);
-
 /* Urbanist (SIL Open Font License, see ../webfonts/urbanist-LICENSE.txt),
    self-hosted from @fontsource/urbanist 5.3.0. A free lookalike for Gilroy. */
 @font-face {
@@ -209,6 +207,16 @@ body {
       animation-direction: alternate !important; }
   body.is-preload #bg {
     opacity: 0; }
+  /* Visitors who've asked their device for less motion get one still photo:
+     no panning, and main.js doesn't change the photo. */
+  @media (prefers-reduced-motion: reduce) {
+    #bg div {
+      width: 100%; }
+    #bg div.visible {
+      -moz-animation: none !important;
+      -webkit-animation: none !important;
+      -ms-animation: none !important;
+      animation: none !important; } }
 
 @-moz-keyframes bg {
   0% {
@@ -433,22 +441,28 @@ header h6 + p {
   text-decoration: none;
   border-bottom: none;
   position: relative;
-  /* Font Awesome 7 sets the icon font, weight and glyph via its own classes
-     (fa-regular, fa-brands + fa-<icon>). Keep the template's original
-     inline layout rather than FA7's fixed-width inline-block boxes. */
-  --fa-display: inline;
   line-height: inherit; }
-  .icon:before {
-    -moz-osx-font-smoothing: grayscale;
-    -webkit-font-smoothing: antialiased;
+  /* Icons are inline SVGs in index.html, sized like the Font Awesome font
+     they replace: 1em tall, sitting slightly below the baseline. */
+  .icon > svg {
     display: inline-block;
-    font-style: normal;
-    font-variant: normal;
-    text-rendering: auto;
-    line-height: inherit;
-    text-transform: none !important; }
+    height: 1em;
+    width: auto;
+    vertical-align: -0.125em;
+    fill: currentColor;
+    overflow: visible; }
+  /* The label isn't shown, but screen readers still read it out. */
   .icon > .label {
-    display: none; }
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0; }
 
 /* List */
 ol {
@@ -475,7 +489,7 @@ ul.icons {
     padding: 0 1em 0 0; }
     ul.icons li:last-child {
       padding-right: 0; }
-    ul.icons li .icon:before {
+    ul.icons li .icon > svg {
       font-size: 1.75em; }
     ul.icons li a {
       color: inherit; }

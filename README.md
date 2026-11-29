@@ -22,7 +22,11 @@ Edit `assets/css/main.css` directly. The Sass files in `assets/sass/` are the te
 
 ## Icons
 
-The email, X and LinkedIn icons come from Font Awesome Free 7.3.1. Its CSS is `assets/css/fontawesome-all.min.css` and its fonts are in `assets/webfonts/`. Each icon uses Font Awesome's own classes, for example `class="icon fa-brands fa-x-twitter"`.
+The email, X and LinkedIn icons are Font Awesome Free 7.3.1 icons (CC BY 4.0), copied into `index.html` as inline SVGs, so the site doesn't load Font Awesome's CSS or fonts. To add one, copy the `<svg>` from the icon's file in Font Awesome's download (`svgs/brands/` or `svgs/regular/`), keep its `viewBox`, and follow the pattern of the existing links. Each link's `<span class="label">` is hidden on screen but read out by screen readers.
+
+## Slideshow and motion
+
+If a visitor has turned on "reduce motion" on their device, the site shows one still photo instead of the panning slideshow. The slideshow also pauses while the browser tab is in the background. Both are in `assets/js/main.js`, with the matching CSS in `main.css` under `prefers-reduced-motion`.
 
 ## Font
 
@@ -30,4 +34,13 @@ The text uses Gilroy if the visitor has it installed. Otherwise it uses Urbanist
 
 ## Search and link previews
 
-`index.html` includes structured data (schema.org `Person`) for search engines, and Open Graph tags for link previews, which use `images/avatar.jpeg`. If Neeta's roles change, update the About paragraph, the two `description` meta tags and the structured data together.
+`index.html` includes structured data (schema.org `Person`) for search engines, and Open Graph tags for link previews. If Neeta's roles change, update the About paragraph, the two `description` meta tags and the structured data together.
+
+Link previews (LinkedIn, WhatsApp, X, Slack etc.) use `images/link-preview.jpg`, 1200 × 630 px. It's made from `_originals/link-preview.html` (photo `bg4`, Neeta's name and "Non-executive director and board adviser"). To change it, edit that page, then from the repo folder run:
+
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --allow-file-access-from-files --window-size=1200,630 --screenshot=/tmp/link-preview.png "file://$PWD/_originals/link-preview.html"
+sips -s format jpeg -s formatOptions 82 /tmp/link-preview.png --out images/link-preview.jpg
+```
+
+LinkedIn caches previews, so after changing it, paste the site's address into LinkedIn's Post Inspector to refresh it. The structured data still uses the square `images/avatar.jpeg` as Neeta's photo.

@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Urbanist; font-weight: 400; src: url(../assets/webfonts/urbanist-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Urbanist; font-weight: 700; src: url(../assets/webfonts/urbanist-latin-700-normal.woff2) format('woff2'); }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #000; }
+.photo { position: absolute; top: 0; right: -130px; width: 945px; height: 630px;
+  background: url(../images/bg4.webp) center / cover; }
+.fade { position: absolute; top: 0; right: -130px; width: 945px; height: 630px;
+  background: linear-gradient(to right, #000 0%, rgba(0,0,0,.92) 22%, rgba(0,0,0,.35) 48%, rgba(0,0,0,0) 62%); }
+.text { position: absolute; left: 72px; top: 0; bottom: 0; width: 560px; display: flex; flex-direction: column; justify-content: center;
+  font-family: Urbanist, sans-serif; color: #fff; }
+h1 { font-weight: 700; font-size: 66px; line-height: 1.05; margin: 0 0 28px; letter-spacing: -0.01em; }
+p { font-size: 30px; line-height: 1.35; margin: 0; color: rgba(255,255,255,.85); }
+.url { position: absolute; left: 72px; bottom: 56px; font-family: Urbanist, sans-serif; font-size: 24px; color: rgba(255,255,255,.55); }
+</style></head>
+<body>
+<div class="photo"></div><div class="fade"></div>
+<div class="text">
+  <h1>Neeta Patel CBE</h1>
+  <p>Non-executive director and board adviser</p>
+</div>
+<div class="url">neetapatel.com</div>
+</body></html>
