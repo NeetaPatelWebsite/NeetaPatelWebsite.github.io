@@ -1,0 +1,5 @@
+# Search engines may read the whole site.
+User-agent: *
+Disallow:
+
+Sitemap: https://neetapatel.com/sitemap.xml

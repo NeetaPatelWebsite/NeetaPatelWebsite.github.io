@@ -43,7 +43,7 @@ The text uses Gilroy if the visitor has it installed. Otherwise it uses Urbanist
 
 ## Search and link previews
 
-`index.html` includes structured data (schema.org `Person`) for search engines, and Open Graph tags for link previews. If Neeta's roles change, update the About paragraph, the two `description` meta tags and the structured data together.
+`index.html` includes structured data (schema.org `Person`) for search engines, and Open Graph tags for link previews. `robots.txt` lets search engines read the whole site and points them to `sitemap.xml`, which lists the home page. Jekyll fills in the sitemap's date with the time of each build, so it needs no updating; if a new page is ever added, add a `<url>` for it. The 404 page is left out and tells search engines not to index it. If Neeta's roles change, update the About paragraph, the two `description` meta tags and the structured data together.
 
 Link previews (LinkedIn, WhatsApp, X, Slack etc.) use `images/link-preview.jpg`, 1200 × 630 px. It's made from `_originals/link-preview.html` (photo `bg4`, Neeta's name and "Non-executive director and board adviser"). To change it, edit that page, then from the repo folder run:
 
