@@ -29,7 +29,8 @@
 
 					// Photos, from window.bgPhotos (set in index.html): each is
 					// [name, x, y], for images/<name>.webp with Neeta's face at x% across
-					// and y% down.
+					// and y% down. window.bgLarge says to use the sharper copies in
+					// images/large/ instead.
 						photos: window.bgPhotos || [],
 
 					// Delay.
@@ -59,7 +60,7 @@
 					// about to be shown (see load() below), so visitors don't
 					// download every photo up front.
 						$bg = document.createElement('div');
-							$bg._src = 'images/' + settings.photos[i][0] + '.webp';
+							$bg._src = 'images/' + (window.bgLarge ? 'large/' : '') + settings.photos[i][0] + '.webp';
 							$bg._face = settings.photos[i].slice(1);
 							$wrapper.appendChild($bg);
 

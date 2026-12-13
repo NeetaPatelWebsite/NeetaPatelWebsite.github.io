@@ -5,14 +5,16 @@ The website at [neetapatel.com](https://neetapatel.com), served by GitHub Pages.
 ## Background photos
 
 - `images/bg*.webp` are the slideshow photos. They're WebP, resized to 1920 px wide, about 120 KB each. The numbers have gaps (bg3 and bg36 were taken out because they were too low-resolution), which is fine: the slideshow uses the list in `index.html`, not the numbers.
+- `images/large/bg*.webp` are sharper copies of the same photos, up to 3840 px wide (about 300 KB each). Big screens and high-resolution (Retina) screens use these, because the slideshow shows photos larger than the screen and the normal copies look blurry there. Phones and smaller screens use the normal copies, as do visitors who have turned on data saving.
 - `_originals/` holds the full-resolution JPEG originals. Jekyll, which GitHub Pages uses to build the site, skips folders starting with `_`, so these stay in the repo but aren't published on the website.
 - The slideshow starts on a random photo. It loads only the photo on screen and the next one, not all of them at once.
 - `window.bgPhotos` in `index.html` lists the photos in the order they're shown, one line each: the photo's name, then where Neeta's face is in it, as percentages of the photo's width and height from its top left corner. For example, `['bg43', 50, 30]` is `images/bg43.webp` with her face halfway across and 30% of the way down. The slideshow uses it to keep her face on screen while the photo pans: on wider screens it puts her face to the right of the text, and on phones in the middle. To take a photo out of the slideshow, delete its line.
 
-To add a photo, put the original in `_originals/` as the next unused number, for example `bg43.jpg`. Use a photo at least 1920 px wide: the slideshow shows photos larger than the screen, so smaller ones look blurry. Then make the web version (needs `cwebp`, `brew install webp`):
+To add a photo, put the original in `_originals/` as the next unused number, for example `bg43.jpg`. Use a photo at least 1920 px wide: the slideshow shows photos larger than the screen, so smaller ones look blurry. Then make the two web versions, normal and sharp (needs `cwebp`, `brew install webp`):
 
 ```
 cwebp -q 75 -m 6 -resize 1920 0 _originals/bg43.jpg -o images/bg43.webp
+cwebp -q 60 -m 6 -resize 3840 0 -resize_mode down_only _originals/bg43.jpg -o images/large/bg43.webp
 ```
 
 Then add a line for it to `window.bgPhotos` in `index.html`, with where her face is, for example `['bg43', 50, 30],`.

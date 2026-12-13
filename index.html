@@ -104,9 +104,14 @@
 				['bg42', 48, 25],
 			];
 			window.bgStart = Math.floor(Math.random() * window.bgPhotos.length);
+			// Use the sharper copies in images/large/ on big or high-resolution screens, where
+			// the normal ones would look blurry. Phones, smaller screens and visitors who've
+			// turned on data saving get the normal ones.
+			window.bgLarge = Math.max(innerWidth, innerHeight) * 1.5 * Math.min(window.devicePixelRatio || 1, 2) >= 2880
+				&& !(navigator.connection && navigator.connection.saveData);
 			(function () {
 				var l = document.createElement('link');
-				l.rel = 'preload'; l.as = 'image'; l.href = 'images/' + window.bgPhotos[window.bgStart][0] + '.webp';
+				l.rel = 'preload'; l.as = 'image'; l.href = 'images/' + (window.bgLarge ? 'large/' : '') + window.bgPhotos[window.bgStart][0] + '.webp';
 				document.head.appendChild(l);
 			})();
 		</script>
@@ -123,10 +128,6 @@
 				<p>Non-executive director and board adviser, passionate about entrepreneurs and the businesses they build.</p>
 				<p class="about">Neeta is Senior Independent Director at <a target="_blank" rel="noopener" href="https://www.allianztechnologytrust.com/">Allianz Technology Trust</a> and sits on the boards of <a target="_blank" rel="noopener" href="https://www.pembrokevct.com/">Pembroke VCT</a> and <a target="_blank" rel="noopener" href="https://www.mavencp.com/investment-opportunities/venture-capital-trusts/renovar-vct">Maven Renovar VCT</a>. From 2012 to 2022 she led the <a target="_blank" rel="noopener" href="https://www.centreforentrepreneurs.org/">Centre for Entrepreneurs</a>, the UK's leading entrepreneurship foundation, having been founding CEO of the New Entrepreneurs Foundation. Earlier, she held senior roles at Legal &amp; General, the Financial Times Group and the British Council. She was appointed CBE in the 2020 Birthday Honours for services to entrepreneurship and technology. She studied Chemistry at Oxford, has an MBA from Bayes Business School and is a Sloan Fellow of London Business School.</p>
 				<p class="about">To get in touch, email <a href="mailto:neeta@neetapatel.com">neeta@neetapatel.com</a>.</p>
-				<br>
-				<header id="header">
-				</header>
-				<br><br>
 				<footer id="footer">
 					<ul class="icons">
 						<!-- Icons: Font Awesome Free 7.3.1 (CC BY 4.0, https://fontawesome.com/license/free) -->

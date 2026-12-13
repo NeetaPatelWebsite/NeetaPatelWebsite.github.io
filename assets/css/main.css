@@ -354,11 +354,6 @@ ul.icons {
     ul.icons li a {
       color: inherit; }
 
-/* Header (empty, but its margin is part of the spacing on small phones) */
-@media screen and (max-width: 480px) {
-  #header {
-    margin: 0 0 1em 0; } }
-
 /* Footer */
 #footer {
   -moz-transition: opacity 0.5s ease-in-out;
@@ -366,7 +361,8 @@ ul.icons {
   -ms-transition: opacity 0.5s ease-in-out;
   transition: opacity 0.5s ease-in-out;
   z-index: 2;
-  color: rgba(255, 255, 255, 0.65); }
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 1.5em; }
   #footer .icons {
     margin: 0 0 0.5em 0; }
   #footer .copyright {
