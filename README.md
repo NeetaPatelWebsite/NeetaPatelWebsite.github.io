@@ -4,22 +4,24 @@ The website at [neetapatel.com](https://neetapatel.com), served by GitHub Pages.
 
 ## Background photos
 
-- `images/bg1.webp` to `images/bg42.webp` are the slideshow photos the site uses. They're WebP, resized to 1920 px wide, about 120 KB each.
+- `images/bg*.webp` are the slideshow photos. They're WebP, resized to 1920 px wide, about 120 KB each. The numbers have gaps (bg3 and bg36 were taken out because they were too low-resolution), which is fine: the slideshow uses the list in `index.html`, not the numbers.
 - `_originals/` holds the full-resolution JPEG originals. Jekyll, which GitHub Pages uses to build the site, skips folders starting with `_`, so these stay in the repo but aren't published on the website.
 - The slideshow starts on a random photo. It loads only the photo on screen and the next one, not all of them at once.
-- `window.bgFaces` in `index.html` says where Neeta's face is in each photo, one line per photo, as `[x, y]` percentages of the photo's width and height from its top left corner. For example, `[50, 30]` is halfway across and 30% of the way down. The slideshow uses it to keep her face on screen while the photo pans: on wider screens it puts her face to the right of the text, and on phones in the middle. The number of lines is the number of photos.
+- `window.bgPhotos` in `index.html` lists the photos in the order they're shown, one line each: the photo's name, then where Neeta's face is in it, as percentages of the photo's width and height from its top left corner. For example, `['bg43', 50, 30]` is `images/bg43.webp` with her face halfway across and 30% of the way down. The slideshow uses it to keep her face on screen while the photo pans: on wider screens it puts her face to the right of the text, and on phones in the middle. To take a photo out of the slideshow, delete its line.
 
-To add a photo, put the original in `_originals/` as the next number, for example `bg43.jpg`. Then make the web version (needs `cwebp`, `brew install webp`):
+To add a photo, put the original in `_originals/` as the next unused number, for example `bg43.jpg`. Use a photo at least 1920 px wide: the slideshow shows photos larger than the screen, so smaller ones look blurry. Then make the web version (needs `cwebp`, `brew install webp`):
 
 ```
 cwebp -q 75 -m 6 -resize 1920 0 _originals/bg43.jpg -o images/bg43.webp
 ```
 
-Leave out `-resize 1920 0` if the photo is already narrower than 1920 px. Then add a line for it at the end of `window.bgFaces` in `index.html`, with where her face is, for example `[50, 30], // bg43`.
+Then add a line for it to `window.bgPhotos` in `index.html`, with where her face is, for example `['bg43', 50, 30],`.
 
 ## Styles
 
-Edit `assets/css/main.css` directly. The Sass files in `assets/sass/` are the template's originals and are out of step with `main.css`, so recompiling them would undo some of the site's customisations.
+Edit `assets/css/main.css` directly. It started as the template's compiled CSS, with the parts the site doesn't use (forms, buttons and so on) taken out.
+
+The photos are dimmed, and there's a light shade behind the text (`#bg::after` in `main.css`) so the text stays readable over bright photos. If you make the text dimmer or the shade lighter, check the contrast stays at least 4.5:1 over a white photo.
 
 ## Icons
 
@@ -28,6 +30,10 @@ The email, X and LinkedIn icons are Font Awesome Free 7.3.1 icons (CC BY 4.0), c
 ## Slideshow and motion
 
 If a visitor has turned on "reduce motion" on their device, the site shows one still photo instead of the panning slideshow. The slideshow also pauses while the browser tab is in the background. Both are in `assets/js/main.js`, which also sizes, places and pans each photo.
+
+## Page not found
+
+`404.html` is the page GitHub Pages shows for an address that doesn't exist on the site. It uses the site's style, with one still photo (`bg41`), and links back to the home page.
 
 ## Font
 

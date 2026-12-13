@@ -14,17 +14,6 @@
 		var $year = document.getElementById('year');
 		if ($year) $year.textContent = new Date().getFullYear();
 
-	// Methods/polyfills.
-
-		// classList | (c) @remy | github.com/remy/polyfills | rem.mit-license.org
-			!function(){function t(t){this.el=t;for(var n=t.className.replace(/^\s+|\s+$/g,"").split(/\s+/),i=0;i<n.length;i++)e.call(this,n[i])}function n(t,n,i){Object.defineProperty?Object.defineProperty(t,n,{get:i}):t.__defineGetter__(n,i)}if(!("undefined"==typeof window.Element||"classList"in document.documentElement)){var i=Array.prototype,e=i.push,s=i.splice,o=i.join;t.prototype={add:function(t){this.contains(t)||(e.call(this,t),this.el.className=this.toString())},contains:function(t){return-1!=this.el.className.indexOf(t)},item:function(t){return this[t]||null},remove:function(t){if(this.contains(t)){for(var n=0;n<this.length&&this[n]!=t;n++);s.call(this,n,1),this.el.className=this.toString()}},toString:function(){return o.call(this," ")},toggle:function(t){return this.contains(t)?this.remove(t):this.add(t),this.contains(t)}},window.DOMTokenList=t,n(Element.prototype,"classList",function(){return new t(this)})}}();
-
-		// canUse
-			window.canUse=function(p){if(!window._canUse)window._canUse=document.createElement("div");var e=window._canUse.style,up=p.charAt(0).toUpperCase()+p.slice(1);return p in e||"Moz"+up in e||"Webkit"+up in e||"O"+up in e||"ms"+up in e};
-
-		// window.addEventListener
-			(function(){if("addEventListener"in window)return;window.addEventListener=function(type,f){window.attachEvent("on"+type,f)}})();
-
 	// Play initial animations on page load.
 		window.addEventListener('load', function() {
 			window.setTimeout(function() {
@@ -38,10 +27,10 @@
 			// Settings.
 				var settings = {
 
-					// Photos: images/bg1.webp, bg2.webp and so on, one for each entry
-					// in window.bgFaces (set in index.html), which says where Neeta's
-					// face is in each one.
-						faces: window.bgFaces || [],
+					// Photos, from window.bgPhotos (set in index.html): each is
+					// [name, x, y], for images/<name>.webp with Neeta's face at x% across
+					// and y% down.
+						photos: window.bgPhotos || [],
 
 					// Delay.
 						delay: 6000
@@ -55,10 +44,8 @@
 					i;
 
 			// Show one still photo, without panning or changing it, if there's only
-			// one photo, the browser can't fade between them, or the visitor has
-			// asked their device for less motion.
-				var still = settings.faces.length < 2
-					||	!canUse('transition')
+			// one photo or the visitor has asked their device for less motion.
+				var still = settings.photos.length < 2
 					||	!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 			// Create BG wrapper, BGs.
@@ -66,14 +53,14 @@
 					$wrapper.id = 'bg';
 					$body.appendChild($wrapper);
 
-				for (i = 0; i < settings.faces.length; i++) {
+				for (i = 0; i < settings.photos.length; i++) {
 
 					// Create BG. The image itself is only loaded when it's
 					// about to be shown (see load() below), so visitors don't
 					// download every photo up front.
 						$bg = document.createElement('div');
-							$bg._src = 'images/bg' + (i + 1) + '.webp';
-							$bg._face = settings.faces[i];
+							$bg._src = 'images/' + settings.photos[i][0] + '.webp';
+							$bg._face = settings.photos[i].slice(1);
 							$wrapper.appendChild($bg);
 
 					// Add it to array.
@@ -162,7 +149,7 @@
 				}
 
 			// Main loop. Start on the photo picked in index.html (random), if any.
-				pos = lastPos = Math.max(0, (window.bgStart || 1) - 1) % $bgs.length;
+				pos = lastPos = (window.bgStart || 0) % $bgs.length;
 				show($bgs[pos]);
 
 				// Place the photo again when the window changes size.

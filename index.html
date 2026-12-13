@@ -32,9 +32,9 @@
 			"jobTitle": "Non-Executive Director",
 			"description": "Non-executive director and board adviser. Senior Independent Director at Allianz Technology Trust, and on the boards of Pembroke VCT and Maven Renovar VCT. CEO of the Centre for Entrepreneurs from 2012 to 2022.",
 			"worksFor": [
-				{ "@type": "Organization", "name": "Allianz Technology Trust" },
-				{ "@type": "Organization", "name": "Pembroke VCT" },
-				{ "@type": "Organization", "name": "Maven Renovar VCT" }
+				{ "@type": "Organization", "name": "Allianz Technology Trust", "url": "https://www.allianztechnologytrust.com/" },
+				{ "@type": "Organization", "name": "Pembroke VCT", "url": "https://www.pembrokevct.com/" },
+				{ "@type": "Organization", "name": "Maven Renovar VCT", "url": "https://www.mavencp.com/investment-opportunities/venture-capital-trusts/renovar-vct" }
 			],
 			"award": "CBE, 2020 Birthday Honours, for services to entrepreneurship and technology",
 			"alumniOf": [
@@ -56,59 +56,57 @@
 
 		<link rel="stylesheet" href="assets/css/main.css" />
 
-		<!-- Background slideshow: photos are images/bg1.webp, bg2.webp and so on, one for each
-		     line of window.bgFaces. Start on a random one, and begin downloading it straight away. -->
+		<!-- Background slideshow. Start on a random photo, and begin downloading it straight away. -->
 		<script>
-			// Where Neeta's face is in each photo: [x, y], as percentages of the photo's width
-			// and height from its top left corner. The slideshow keeps her face on screen.
-			window.bgFaces = [
-				[69, 31], // bg1
-				[41, 35], // bg2
-				[54, 22], // bg3
-				[51, 24], // bg4
-				[49, 25], // bg5
-				[37, 32], // bg6
-				[49, 25], // bg7
-				[51, 27], // bg8
-				[49, 30], // bg9
-				[37, 27], // bg10
-				[42, 39], // bg11
-				[49, 32], // bg12
-				[37, 34], // bg13
-				[56, 35], // bg14
-				[47, 33], // bg15
-				[34, 24], // bg16
-				[30, 35], // bg17
-				[66, 35], // bg18
-				[50, 26], // bg19
-				[49, 24], // bg20
-				[58, 33], // bg21
-				[69, 37], // bg22
-				[50, 20], // bg23
-				[54, 22], // bg24
-				[86, 40], // bg25
-				[53, 29], // bg26
-				[51, 31], // bg27
-				[77, 29], // bg28
-				[76, 33], // bg29
-				[46, 31], // bg30
-				[62, 29], // bg31
-				[51, 23], // bg32
-				[49, 23], // bg33
-				[65, 28], // bg34
-				[45, 28], // bg35
-				[51, 18], // bg36
-				[35, 19], // bg37
-				[12, 16], // bg38
-				[20, 31], // bg39
-				[49, 27], // bg40
-				[50, 28], // bg41
-				[48, 25], // bg42
+			// The photos, in the order they're shown. Each line is a photo, images/<name>.webp,
+			// then where Neeta's face is in it: [x, y], as percentages of the photo's width and
+			// height from its top left corner. The slideshow keeps her face on screen.
+			window.bgPhotos = [
+				['bg1', 69, 31],
+				['bg2', 41, 35],
+				['bg4', 51, 24],
+				['bg5', 49, 25],
+				['bg6', 37, 32],
+				['bg7', 49, 25],
+				['bg8', 51, 27],
+				['bg9', 49, 30],
+				['bg10', 37, 27],
+				['bg11', 42, 39],
+				['bg12', 49, 32],
+				['bg13', 37, 34],
+				['bg14', 56, 35],
+				['bg15', 47, 33],
+				['bg16', 34, 24],
+				['bg17', 30, 35],
+				['bg18', 66, 35],
+				['bg19', 50, 26],
+				['bg20', 49, 24],
+				['bg21', 58, 33],
+				['bg22', 69, 37],
+				['bg23', 50, 20],
+				['bg24', 54, 22],
+				['bg25', 86, 40],
+				['bg26', 53, 29],
+				['bg27', 51, 31],
+				['bg28', 77, 29],
+				['bg29', 76, 33],
+				['bg30', 46, 31],
+				['bg31', 62, 29],
+				['bg32', 51, 23],
+				['bg33', 49, 23],
+				['bg34', 65, 28],
+				['bg35', 45, 28],
+				['bg37', 35, 19],
+				['bg38', 12, 16],
+				['bg39', 20, 31],
+				['bg40', 49, 27],
+				['bg41', 50, 28],
+				['bg42', 48, 25],
 			];
-			window.bgStart = Math.floor(Math.random() * window.bgFaces.length) + 1;
+			window.bgStart = Math.floor(Math.random() * window.bgPhotos.length);
 			(function () {
 				var l = document.createElement('link');
-				l.rel = 'preload'; l.as = 'image'; l.href = 'images/bg' + window.bgStart + '.webp';
+				l.rel = 'preload'; l.as = 'image'; l.href = 'images/' + window.bgPhotos[window.bgStart][0] + '.webp';
 				document.head.appendChild(l);
 			})();
 		</script>
@@ -123,10 +121,10 @@
 			<div>
 				<h1>Neeta Patel CBE</h1>
 				<p>Non-executive director and board adviser, passionate about entrepreneurs and the businesses they build.</p>
-				<p class="about">Neeta is Senior Independent Director at Allianz Technology Trust and sits on the boards of Pembroke VCT and Maven Renovar VCT. From 2012 to 2022 she led the Centre for Entrepreneurs, the UK's leading entrepreneurship foundation, having been founding CEO of the New Entrepreneurs Foundation. Earlier, she held senior roles at Legal &amp; General, the Financial Times Group and the British Council. She was appointed CBE in the 2020 Birthday Honours for services to entrepreneurship and technology. She studied Chemistry at Oxford, has an MBA from Bayes Business School and is a Sloan Fellow of London Business School.</p>
+				<p class="about">Neeta is Senior Independent Director at <a target="_blank" rel="noopener" href="https://www.allianztechnologytrust.com/">Allianz Technology Trust</a> and sits on the boards of <a target="_blank" rel="noopener" href="https://www.pembrokevct.com/">Pembroke VCT</a> and <a target="_blank" rel="noopener" href="https://www.mavencp.com/investment-opportunities/venture-capital-trusts/renovar-vct">Maven Renovar VCT</a>. From 2012 to 2022 she led the <a target="_blank" rel="noopener" href="https://www.centreforentrepreneurs.org/">Centre for Entrepreneurs</a>, the UK's leading entrepreneurship foundation, having been founding CEO of the New Entrepreneurs Foundation. Earlier, she held senior roles at Legal &amp; General, the Financial Times Group and the British Council. She was appointed CBE in the 2020 Birthday Honours for services to entrepreneurship and technology. She studied Chemistry at Oxford, has an MBA from Bayes Business School and is a Sloan Fellow of London Business School.</p>
+				<p class="about">To get in touch, email <a href="mailto:neeta@neetapatel.com">neeta@neetapatel.com</a>.</p>
 				<br>
 				<header id="header">
-				<!-- <img style="opacity:0.6; width:33%; max-width:200px;" src="images/neeta-patel-signature.png" alt="Neeta Patel Signature"/> -->
 				</header>
 				<br><br>
 				<footer id="footer">
