@@ -6,7 +6,8 @@ The website at [neetapatel.com](https://neetapatel.com), served by GitHub Pages.
 
 - `images/bg1.webp` to `images/bg42.webp` are the slideshow photos the site uses. They're WebP, resized to 1920 px wide, about 120 KB each.
 - `_originals/` holds the full-resolution JPEG originals. Jekyll, which GitHub Pages uses to build the site, skips folders starting with `_`, so these stay in the repo but aren't published on the website.
-- The slideshow starts on a random photo. It loads only the photo on screen and the next one, not all of them at once. The number of photos is set by `window.bgCount` in `index.html`.
+- The slideshow starts on a random photo. It loads only the photo on screen and the next one, not all of them at once.
+- `window.bgFaces` in `index.html` says where Neeta's face is in each photo, one line per photo, as `[x, y]` percentages of the photo's width and height from its top left corner. For example, `[50, 30]` is halfway across and 30% of the way down. The slideshow uses it to keep her face on screen while the photo pans: on wider screens it puts her face to the right of the text, and on phones in the middle. The number of lines is the number of photos.
 
 To add a photo, put the original in `_originals/` as the next number, for example `bg43.jpg`. Then make the web version (needs `cwebp`, `brew install webp`):
 
@@ -14,7 +15,7 @@ To add a photo, put the original in `_originals/` as the next number, for exampl
 cwebp -q 75 -m 6 -resize 1920 0 _originals/bg43.jpg -o images/bg43.webp
 ```
 
-Leave out `-resize 1920 0` if the photo is already narrower than 1920 px. Then change `window.bgCount = 42;` to `43` in `index.html`.
+Leave out `-resize 1920 0` if the photo is already narrower than 1920 px. Then add a line for it at the end of `window.bgFaces` in `index.html`, with where her face is, for example `[50, 30], // bg43`.
 
 ## Styles
 
@@ -26,7 +27,7 @@ The email, X and LinkedIn icons are Font Awesome Free 7.3.1 icons (CC BY 4.0), c
 
 ## Slideshow and motion
 
-If a visitor has turned on "reduce motion" on their device, the site shows one still photo instead of the panning slideshow. The slideshow also pauses while the browser tab is in the background. Both are in `assets/js/main.js`, with the matching CSS in `main.css` under `prefers-reduced-motion`.
+If a visitor has turned on "reduce motion" on their device, the site shows one still photo instead of the panning slideshow. The slideshow also pauses while the browser tab is in the background. Both are in `assets/js/main.js`, which also sizes, places and pans each photo.
 
 ## Font
 

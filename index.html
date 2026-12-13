@@ -56,11 +56,56 @@
 
 		<link rel="stylesheet" href="assets/css/main.css" />
 
-		<!-- Background slideshow: photos are images/bg1.webp to images/bg{bgCount}.webp.
-		     Start on a random one, and begin downloading it straight away. -->
+		<!-- Background slideshow: photos are images/bg1.webp, bg2.webp and so on, one for each
+		     line of window.bgFaces. Start on a random one, and begin downloading it straight away. -->
 		<script>
-			window.bgCount = 42;
-			window.bgStart = Math.floor(Math.random() * window.bgCount) + 1;
+			// Where Neeta's face is in each photo: [x, y], as percentages of the photo's width
+			// and height from its top left corner. The slideshow keeps her face on screen.
+			window.bgFaces = [
+				[69, 31], // bg1
+				[41, 35], // bg2
+				[54, 22], // bg3
+				[51, 24], // bg4
+				[49, 25], // bg5
+				[37, 32], // bg6
+				[49, 25], // bg7
+				[51, 27], // bg8
+				[49, 30], // bg9
+				[37, 27], // bg10
+				[42, 39], // bg11
+				[49, 32], // bg12
+				[37, 34], // bg13
+				[56, 35], // bg14
+				[47, 33], // bg15
+				[34, 24], // bg16
+				[30, 35], // bg17
+				[66, 35], // bg18
+				[50, 26], // bg19
+				[49, 24], // bg20
+				[58, 33], // bg21
+				[69, 37], // bg22
+				[50, 20], // bg23
+				[54, 22], // bg24
+				[86, 40], // bg25
+				[53, 29], // bg26
+				[51, 31], // bg27
+				[77, 29], // bg28
+				[76, 33], // bg29
+				[46, 31], // bg30
+				[62, 29], // bg31
+				[51, 23], // bg32
+				[49, 23], // bg33
+				[65, 28], // bg34
+				[45, 28], // bg35
+				[51, 18], // bg36
+				[35, 19], // bg37
+				[12, 16], // bg38
+				[20, 31], // bg39
+				[49, 27], // bg40
+				[50, 28], // bg41
+				[48, 25], // bg42
+			];
+			window.bgStart = Math.floor(Math.random() * window.bgFaces.length) + 1;
 			(function () {
 				var l = document.createElement('link');
 				l.rel = 'preload'; l.as = 'image'; l.href = 'images/bg' + window.bgStart + '.webp';
