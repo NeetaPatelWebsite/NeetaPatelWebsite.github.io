@@ -52,4 +52,6 @@ Link previews (LinkedIn, WhatsApp, X, Slack etc.) use `images/link-preview.jpg`,
 sips -s format jpeg -s formatOptions 82 /tmp/link-preview.png --out images/link-preview.jpg
 ```
 
-LinkedIn caches previews, so after changing it, paste the site's address into LinkedIn's Post Inspector to refresh it. The structured data still uses the square `images/avatar.jpeg` as Neeta's photo.
+LinkedIn caches previews, so after changing it, paste the site's address into LinkedIn's Post Inspector to refresh it.
+
+The structured data is a `ProfilePage` about Neeta. Its `sameAs` list links other pages that are definitely about her (LinkedIn, X, her Pembroke VCT profile, Asians in Tech, her Companies House record), which helps Google tell her apart from the other people called Neeta Patel; add to it when a reliable page about her appears, such as a Wikidata or Wikipedia entry. Its photos are `images/neeta-patel-cbe.jpg` (1200 × 1200 px, cropped from `_originals/bg4.jpg`) and the smaller `images/avatar.jpeg`. To check it, put the site's address into Google's Rich Results Test.
