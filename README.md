@@ -4,7 +4,7 @@ The website at [neetapatel.com](https://neetapatel.com), served by GitHub Pages.
 
 ## Background photos
 
-- `images/bg*.webp` are the slideshow photos. They're WebP, resized to 1920 px wide, about 120 KB each. The numbers have gaps (bg3 and bg36 were taken out because they were too low-resolution), which is fine: the slideshow uses the list in `index.html`, not the numbers.
+- `images/bg*.webp` are the slideshow photos. They're WebP, resized to 1920 px wide, about 120 KB each. The numbers have gaps (bg3 and bg36 were taken out because they were too low-resolution, and bg15 and bg25 because Neeta is out of focus in them), which is fine: the slideshow uses the list in `index.html`, not the numbers.
 - `images/large/bg*.webp` are sharper copies of the same photos, up to 3840 px wide (about 300 KB each). Big screens and high-resolution (Retina) screens use these, because the slideshow shows photos larger than the screen and the normal copies look blurry there. Phones and smaller screens use the normal copies, as do visitors who have turned on data saving.
 - `_originals/` holds the full-resolution JPEG originals. Jekyll, which GitHub Pages uses to build the site, skips folders starting with `_`, so these stay in the repo but aren't published on the website.
 - The slideshow starts on a random photo. It loads only the photo on screen and the next one, not all of them at once.
