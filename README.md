@@ -29,6 +29,18 @@ The photos are dimmed, and there's a light shade behind the text (`#bg::after` i
 
 The email, X and LinkedIn icons are Font Awesome Free 7.3.1 icons (CC BY 4.0), copied into `index.html` as inline SVGs, so the site doesn't load Font Awesome's CSS or fonts. To add one, copy the `<svg>` from the icon's file in Font Awesome's download (`svgs/brands/` or `svgs/regular/`), keep its `viewBox`, and follow the pattern of the existing links. Each link's `<span class="label">` is hidden on screen but read out by screen readers.
 
+## Browser and phone icons
+
+The tab icon (favicon), iPhone home-screen icon and Android app icons are all made from one logo, `_originals/logo-512.png` (the "N" in a circle, black on transparent). They're white on black so they show up on both light and dark tab bars; black on transparent vanishes on dark ones, and an iPhone fills transparent parts with black. Below 96 px only the "N" is used, with thicker strokes, because the ring is too fine to read that small.
+
+To remake them, for example after changing the logo, run this from the repo folder (needs Node and Google Chrome):
+
+```
+node _tools/make-icons.mjs /tmp/icons-preview.png
+```
+
+It writes `favicon.ico` (16, 32 and 48 px), `favicon-16x16.png`, `favicon-32x32.png`, `favicon-96x96.png` (the size Google shows beside search results), `apple-touch-icon.png` (180 px), `android-chrome-192x192.png`, `android-chrome-512x512.png` and `maskable-512x512.png` (Android crops this one to its own shape), plus a preview sheet showing them all on light and dark backgrounds. `site.webmanifest` lists the Android ones.
+
 ## Slideshow and motion
 
 If a visitor has turned on "reduce motion" on their device, the site shows one still photo instead of the panning slideshow. The slideshow also pauses while the browser tab is in the background. Both are in `assets/js/main.js`, which also sizes, places and pans each photo.
